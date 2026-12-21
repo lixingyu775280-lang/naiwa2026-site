@@ -1832,13 +1832,10 @@ document.addEventListener('fullscreenchange',()=>{
 window.addEventListener('resize',resize);
 if(window.ResizeObserver)new ResizeObserver(resize).observe(box);
 // 首屏优先显示封面，鼠标移入、触屏按下、键盘聚焦或按需打开时再请求雪场贴图。
-let warming=false;
-function warmSnow(){
- if(warming)return;
- warming=true;
- for(const im of Object.values(art))im.src=im.dataset.src;
- for(const im of all('.stage-grid img'))im.src=im.dataset.src
-}
+let warming=false,warmingRest=false;
+const requiredArt=()=>[art.rider,art.team,art.vault,art.cast,art.expression,art.gear,art.terrain];
+function warmRest(){if(warmingRest)return;warmingRest=true;for(const im of Object.values(art))if(!im.src)im.src=im.dataset.src;for(const im of all('.stage-grid img'))if(!im.src)im.src=im.dataset.src}
+function warmSnow(){if(warming)return;warming=true;for(const im of requiredArt()){im.fetchPriority='high';if(!im.src)im.src=im.dataset.src}const check=()=>{if(requiredArt().every(ready))warmRest();else setTimeout(check,1000)};setTimeout(check,1000)}
 if('requestIdleCallback' in window)requestIdleCallback(()=>setTimeout(warmSnow,1500),{timeout:4000});else setTimeout(warmSnow,2500);
 for(const type of ['pointerenter','pointerdown','focusin']){
  box.querySelector('.startbox').addEventListener(type,warmSnow,{once:true,passive:true})
@@ -2014,12 +2011,18 @@ async function begin(quick=false){
  else if(mode===2&&['home','rules','medals'].includes(state)){change('select');return}
  wake();loading=true;
  const prev=state,selected=mode,btn=quick===true?$('tryStages'):state==='home'?$('startSki').querySelector('span'):$('skiContinue'),txt=btn.textContent;
- if(!Object.values(art).every(ready)||poseSheets.size<4){
-  btn.textContent='准备雪场…';
-  await Promise.race([Promise.all([art.rider,art.team,art.vault,art.cast,art.expression,art.gear,art.terrain].map(im=>im.decode?im.decode().catch(()=>{}):Promise.resolve())),new Promise(r=>setTimeout(r,8000))]);
-  await Promise.race([preparePoses(),new Promise(r=>setTimeout(r,5000))]);
+ const need=requiredArt();
+ if(!need.every(ready)||poseSheets.size<4){
+  const deadline=Date.now()+180000;
+  while(!need.every(ready)&&Date.now()<deadline){
+   btn.textContent='准备雪场 '+need.filter(ready).length+'/7…';
+   await Promise.race([Promise.all(need.filter(im=>!ready(im)).map(im=>new Promise(res=>{im.addEventListener('load',res,{once:true});im.addEventListener('error',res,{once:true})}))),new Promise(r=>setTimeout(r,500))]);
+  }
+  btn.textContent='准备雪场 7/7…';
+  await Promise.race([preparePoses(),new Promise(r=>setTimeout(r,15000))]);
+  warmRest();
  }
- loading=false;if(prev!==state||selected!==mode){if(btn.textContent==='准备雪场…')btn.textContent=txt;chooseMode(mode);return}btn.textContent=txt;
+ loading=false;if(prev!==state||selected!==mode){if(btn.textContent.startsWith('准备雪场'))btn.textContent=txt;chooseMode(mode);return}btn.textContent=txt;
  if(!ready(art.team)||!ready(art.rider)||!ready(art.vault)||!ready(art.cast)||!ready(art.expression)||!ready(art.gear)||!ready(art.terrain)){
    warming=false;btn.textContent='素材缺失，重试';return
   }
