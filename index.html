@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#faf8f2" id="barColor">
-<title>奶蛙下山 · NAIWA｜奶蛙滑雪游戏与图鉴</title>
-<meta name="description" content="和西装蛙、维京蛙、芭蕾飞蛙一起滑雪，翻越跳台、甩开雪崩，或挑战 60 秒抢红包。在线玩奶蛙下山，浏览 23 张网络梗图和名画二创。从叉腰看戏到罗纳河畔，看看这只黄皮绿眼的奶蛙都去过哪。非官方、非商业展示。">
+<title>奶蛙下山 · 奶泡圣诞树 · 奶蛙图鉴｜NAIWA</title>
+<meta name="description" content="和西装蛙、维京蛙、芭蕾飞蛙一起滑雪，翻越跳台、甩开雪崩，或挑战 60 秒抢红包。点亮奶泡圣诞树，制作冬日贺卡，浏览 23 张网络梗图和名画二创。从叉腰看戏到罗纳河畔，看看这只黄皮绿眼的奶蛙都去过哪。非官方、非商业展示。">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="奶蛙图鉴 · NAIWA">
 <meta property="og:title" content="奶蛙下山｜每局一条新雪道，集齐三蛙，甩开雪崩。">
-<meta property="og:description" content="和西装蛙、维京蛙、芭蕾飞蛙一起滑雪，翻越跳台、甩开雪崩，或挑战 60 秒抢红包。在线玩奶蛙下山，浏览 23 张网络梗图和名画二创。从叉腰看戏到罗纳河畔，看看这只黄皮绿眼的奶蛙都去过哪。非官方、非商业展示。">
+<meta property="og:description" content="和西装蛙、维京蛙、芭蕾飞蛙一起滑雪，翻越跳台、甩开雪崩，或挑战 60 秒抢红包。点亮奶泡圣诞树，制作冬日贺卡，浏览 23 张网络梗图和名画二创。从叉腰看戏到罗纳河畔，看看这只黄皮绿眼的奶蛙都去过哪。非官方、非商业展示。">
 <meta name="twitter:title" content="奶蛙图鉴 · NAIWA">
-<meta name="twitter:description" content="和西装蛙、维京蛙、芭蕾飞蛙一起滑雪，翻越跳台、甩开雪崩，或挑战 60 秒抢红包。在线玩奶蛙下山，浏览 23 张网络梗图和名画二创。从叉腰看戏到罗纳河畔，看看这只黄皮绿眼的奶蛙都去过哪。非官方、非商业展示。">
+<meta name="twitter:description" content="和西装蛙、维京蛙、芭蕾飞蛙一起滑雪，翻越跳台、甩开雪崩，或挑战 60 秒抢红包。点亮奶泡圣诞树，制作冬日贺卡，浏览 23 张网络梗图和名画二创。从叉腰看戏到罗纳河畔，看看这只黄皮绿眼的奶蛙都去过哪。非官方、非商业展示。">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="assets/summit-share.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -862,6 +862,47 @@ html.ski-lock,html.ski-lock body{scrollbar-gutter:auto;overflow:hidden;overscrol
 }
 
 
+
+/* 奶泡圣诞树 */
+.xmas-mini{display:none}
+#nav .xmaslink svg,.xmas-mini svg{color:#257354}
+html[data-theme=dark] #nav .xmaslink svg,html[data-theme=dark] .xmas-mini svg{color:#8aceaf}
+@media(min-width:801px) and (max-width:1140px){#nav{gap:1.65vw}#nav a{font-size:.9rem}.mast{display:flex;justify-content:space-between}.tools #greet{display:none}}
+@media(min-width:801px) and (max-width:885px){.tools .clock{display:none}}
+@media(max-width:800px){
+ #nav .xmaslink{display:none}.xmas-mini{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;min-height:44px;padding:0 8px;font-weight:700;font-size:14px}
+ .xmas-mini svg{width:20px;height:20px}
+}
+@media(max-width:630px){.tools .clock{display:none}}
+@media(max-width:367px){.xmas-mini{padding:0 3px}.xmas-mini span{display:none}.xmas-mini{justify-content:center;width:40px}}
+#christmas{color:#fff7df;background:linear-gradient(105deg,#0a1931,#0e1d37 57%,#061824);overflow:hidden;position:relative;isolation:isolate;border-bottom:1px solid #091422}
+#christmas .postcard{position:relative;display:flex;align-items:center;height:clamp(328px,30vw,448px);color:inherit;text-decoration:none}
+#christmas .postcard:focus-visible{outline-offset:-6px;outline-color:#ffefbc}
+.postcard .scene-img{position:absolute;pointer-events:none;height:116%;width:auto;max-width:none;top:-5%;left:61%;transform:translateX(-50%);mask-image:linear-gradient(90deg,transparent,#000 26%,#000 75%,transparent);z-index:-2}
+#christmas:before,#christmas:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-3}
+#christmas:after{background:radial-gradient(ellipse 44% 99% at 9% 0%,#5c639155,transparent),radial-gradient(ellipse 33% 101% at 92% 110%,#17656166,transparent);z-index:-1}
+#christmas:before{background-image:radial-gradient(1.4px 1.4px at 20px 18px,#ffebbeab 50%,transparent),radial-gradient(1px 1px at 107px 55px,#fffb 60%,transparent),radial-gradient(1px 1px at 73px 80px,#fff8 50%,transparent);background-size:157px 124px,129px 165px,181px 155px}
+.postcard .letter{padding-left:2%;text-shadow:0 2px 13px #03122b}
+.postcard .winter-kicker{color:#f5d680;font:700 clamp(10px,1.04vw,15px) Georgia,serif;letter-spacing:.19em;display:flex;align-items:center;gap:.8em}
+.winter-kicker:after{content:"";height:1px;width:48px;background:linear-gradient(90deg,#f3d588,transparent)}
+#christmas h2{font:700 clamp(38px,4.2vw,69px)/1.3 'Songti SC','Noto Serif SC',STSong,SimSun,serif;letter-spacing:.05em;color:#ffedba;margin:14px 0}
+#christmas p{font-size:clamp(14px,1.17vw,18px);line-height:1.8;margin:0 0 1.55em;letter-spacing:.04em}
+.postcard .enter-tree{display:inline-flex;align-items:center;gap:22px;padding:0 24px;min-height:48px;color:#122134;background:linear-gradient(115deg,#fff0bf,#f9ce71);border-radius:30px;text-shadow:none;font-size:16px;font-weight:750}
+.enter-tree svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9}
+.postcard .prints{position:absolute;right:4%;width:12.6%;transform:rotate(10deg);margin-top:33px}
+.prints img{display:block;width:100%;aspect-ratio:1/1.1;object-fit:cover;background:#fff8e6;padding:5% 5% 12%;border-radius:2px;box-shadow:0 6px 24px #0005}
+.prints img:first-child{position:absolute;transform:translate(-25%,-15%) rotate(-24deg)}
+.prints img:last-child{position:relative}
+@media(prefers-reduced-motion:no-preference){
+ .prints img,.enter-tree svg{transition:transform .45s}
+ .postcard:hover .prints img:first-child{transform:translate(-36%,-21%) rotate(-30deg)}
+ .postcard:hover .prints img:last-child{transform:translate(3%,3%) rotate(4deg)}
+ .postcard:hover .enter-tree svg{transform:translateX(5px)}
+}
+@media(max-width:980px){.postcard .prints{display:none}.postcard .scene-img{left:72%}.postcard .letter{padding-left:0}#christmas p span{display:block}}
+@media(max-width:670px){.postcard .scene-img{mask-image:linear-gradient(90deg,transparent,#000 33%,#000 75%,transparent),linear-gradient(transparent,#000 9%,#000 88%,transparent);mask-composite:intersect}#christmas .postcard{height:286px}.postcard .scene-img{height:104%;top:2%;left:76%}#christmas h2{font-size:6.3vw;margin:11px 0}#christmas p{font-size:13px;max-width:12.1em}.postcard .enter-tree{min-height:42px;font-size:14px;gap:9px;padding:0 17px}.winter-kicker:after{display:none}}
+@media(max-width:430px){#christmas .postcard{height:246px}.postcard .scene-img{height:97%;top:4%;left:79%}#christmas p{font-size:12px;margin-bottom:17px}.postcard .winter-kicker{font-size:9px}.postcard .letter{margin-left:3px}.postcard .enter-tree{font-size:13px;min-height:40px;padding:0 14px}}
+@media(max-width:365px){.postcard .scene-img{height:86%;top:9%;left:81%}#christmas p{max-width:11.7em}.postcard .enter-tree{padding:0 10px;gap:4px}}
 </style>
 </head>
 <body id="top">
@@ -907,10 +948,11 @@ html.ski-lock,html.ski-lock body{scrollbar-gutter:auto;overflow:hidden;overscrol
       <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="wordmark" viewBox="-65 0 3935 749"><g transform="translate(0 725) scale(1 -1)"><path transform="translate(0 0)" d="M29 0 169 700H303L604 193L551 196L651 700H811L671 0H538L236 507L290 504L189 0Z"/><path transform="translate(808 0)" d="M-63 0 389 700H550L722 0H560L424 620H488L110 0ZM124 150 190 273H551L570 150Z"/><path transform="translate(1574 0)" d="M29 0 169 700H332L192 0Z"/><path transform="translate(1902 0)" d="M189 0 99 700H260L337 81H254L585 700H735L810 81H730L1059 700H1220L850 0H676L606 544H655L363 0Z"/><path transform="translate(3049 0)" d="M-63 0 389 700H550L722 0H560L424 620H488L110 0ZM124 150 190 273H551L570 150Z"/></g></svg>
     </a>
     <nav aria-label="主导航" id="nav">
-      <a href="#ski"><svg class="icon icon-mountain" aria-hidden="true" focusable="false"><use href="#i-mountain"/></svg>奶蛙下山</a><a href="#forms">形态图鉴</a><a href="#play">和奶蛙玩</a><a href="#about">奶蛙档案</a>
+      <a href="#ski"><svg class="icon icon-mountain" aria-hidden="true" focusable="false"><use href="#i-mountain"/></svg>奶蛙下山</a><a href="tree/index.html" class="xmaslink" data-section="christmas"><svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9" aria-hidden="true"><path d="M12 2 6 9h3l-5 5h4l-5 5h18l-5-5h4l-5-5h3ZM12 19v3"/></svg>奶泡圣诞树</a><a href="#forms">形态图鉴</a><a href="#play">和奶蛙玩</a><a href="#about">奶蛙档案</a>
     </nav>
     <div class="tools">
       <span class="clock"><svg class="icon icon-clock" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg><span id="greet"></span><time id="clock"></time></span>
+      <a href="tree/index.html" class="xmas-mini" aria-label="奶泡圣诞树"><svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9" aria-hidden="true"><path d="M12 2 6 9h3l-5 5h4l-5 5h18l-5-5h4l-5-5h3ZM12 19v3"/></svg><span>圣诞树</span></a>
       <button class="icon-btn" id="themeBtn" aria-label="切换昼夜"><svg class="icon icon-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg><svg class="icon icon-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg></button>
       <button class="icon-btn" id="menuBtn" aria-controls="nav" aria-expanded="false" aria-label="打开导航"><svg class="icon icon-menu" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><svg class="icon icon-close" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
     </div>
@@ -1004,6 +1046,19 @@ html.ski-lock,html.ski-lock body{scrollbar-gutter:auto;overflow:hidden;overscrol
         </div>
       </div>
     </div>
+  </section>
+
+  <section id="christmas" aria-labelledby="xmas-title">
+    <a href="tree/index.html" class="wrap postcard">
+      <img class="scene-img" src="tree/winter-scene.webp" width="1366" height="810" alt="" loading="lazy" decoding="async">
+      <div class="letter">
+        <div class="winter-kicker" aria-hidden="true">✦ WINTER WISHES</div>
+        <h2 id="xmas-title">奶泡圣诞树</h2>
+        <p>把相片挂上树，<wbr><span>让心愿变成流星。</span></p>
+        <span class="enter-tree">点亮圣诞树 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span>
+      </div>
+      <div class="prints" aria-hidden="true"><img src="tree/cocoa.jpg" loading="lazy" decoding="async" alt=""><img src="tree/scarf.jpg" loading="lazy" decoding="async" alt=""></div>
+    </a>
   </section>
 
   <section class="section wrap" id="forms" aria-labelledby="formsHead">
@@ -1342,7 +1397,7 @@ html.ski-lock,html.ski-lock body{scrollbar-gutter:auto;overflow:hidden;overscrol
   function highlight() {
     scrolling = false;
     const marker = document.querySelector('.masthead').getBoundingClientRect().bottom + 85;
-    const active = links.filter(a => $(a.hash.slice(1)).getBoundingClientRect().top <= marker).pop();
+    const active = links.filter(a => $(a.dataset.section || a.hash.slice(1)).getBoundingClientRect().top <= marker).pop();
     const bottom = window.innerHeight + window.scrollY >= root.scrollHeight - 4;
     for (const a of links) {
       if (a === (bottom ? links[links.length-1] : active)) a.setAttribute('aria-current','location');
