@@ -1839,6 +1839,7 @@ function warmSnow(){
  for(const im of Object.values(art))im.src=im.dataset.src;
  for(const im of all('.stage-grid img'))im.src=im.dataset.src
 }
+if('requestIdleCallback' in window)requestIdleCallback(()=>setTimeout(warmSnow,1500),{timeout:4000});else setTimeout(warmSnow,2500);
 for(const type of ['pointerenter','pointerdown','focusin']){
  box.querySelector('.startbox').addEventListener(type,warmSnow,{once:true,passive:true})
 }
