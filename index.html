@@ -2015,8 +2015,8 @@ async function begin(quick=false){
  const prev=state,selected=mode,btn=quick===true?$('tryStages'):state==='home'?$('startSki').querySelector('span'):$('skiContinue'),txt=btn.textContent;
  if(!Object.values(art).every(ready)||poseSheets.size<4){
   btn.textContent='准备雪场…';
-  await Promise.all(Object.values(art).map(im=>im.decode?im.decode().catch(()=>{}):Promise.resolve()));
-  await preparePoses();
+  await Promise.race([Promise.all([art.rider,art.team,art.vault,art.cast,art.expression,art.gear,art.terrain].map(im=>im.decode?im.decode().catch(()=>{}):Promise.resolve())),new Promise(r=>setTimeout(r,8000))]);
+  await Promise.race([preparePoses(),new Promise(r=>setTimeout(r,5000))]);
  }
  loading=false;if(prev!==state||selected!==mode){if(btn.textContent==='准备雪场…')btn.textContent=txt;chooseMode(mode);return}btn.textContent=txt;
  if(!ready(art.team)||!ready(art.rider)||!ready(art.vault)||!ready(art.cast)||!ready(art.expression)||!ready(art.gear)||!ready(art.terrain)){
